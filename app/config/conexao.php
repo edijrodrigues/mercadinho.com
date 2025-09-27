@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$dbname = 'mercadinho';
+$dbname = 'mercadinho_v2';
 $username = 'root';
 $password = '';
 
