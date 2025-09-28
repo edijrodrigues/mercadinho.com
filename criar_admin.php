@@ -14,7 +14,7 @@ try {
 
     $sql = "INSERT INTO usuarios (nome, email, senha, nivel, status) 
             VALUES (:nome, :email, :senha, :nivel, :status)";
-    $stmt = $pdo->prepare($sql);
+    $stmt = $conn->prepare($sql);
     $stmt->execute([
         ':nome' => $nome,
         ':email' => $email,
@@ -23,7 +23,7 @@ try {
         ':status' => $status
     ]);
 
-    echo "Usuário criado com sucesso. ID: " . $pdo->lastInsertId() . PHP_EOL;
+    echo "Usuário criado com sucesso. ID: " . $conn->lastInsertId() . PHP_EOL;
 
 } catch (PDOException $e) {
     echo "Erro: " . $e->getMessage() . PHP_EOL;

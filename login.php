@@ -6,9 +6,9 @@ $usuario = $_POST['usuario'] ?? '';
 $senha = $_POST['senha'] ?? '';
 
 if ($usuario && $senha) {
-    $sql = "SELECT * FROM usuarios WHERE usuario = :usuario LIMIT 1";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindValue(':usuario', $usuario);
+    $sql = "SELECT * FROM usuarios WHERE nome = :nome LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(':nome', $usuario);
     $stmt->execute();
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
