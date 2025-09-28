@@ -1,15 +1,15 @@
 <?php
-// criar_admin.php
-require_once __DIR__ . '/config/conexao.php'; // ajuste o caminho se necessário
+// Ajuste o caminho do require conforme a localização do conexao.php
+require_once __DIR__ . '/app/config/conexao.php';
 
 try {
     $nome  = 'Administrador';
     $email = 'admin@local.test';
-    $senha_plain = '1234'; // troque para a senha que quiser
+    $senha_plain = '1234'; // troque para a senha desejada
     $nivel = 'admin';
     $status = 'ativo';
 
-    // gerar hash seguro
+    // gerar hash seguro da senha
     $senha_hash = password_hash($senha_plain, PASSWORD_DEFAULT);
 
     $sql = "INSERT INTO usuarios (nome, email, senha, nivel, status) 
@@ -26,6 +26,5 @@ try {
     echo "Usuário criado com sucesso. ID: " . $pdo->lastInsertId() . PHP_EOL;
 
 } catch (PDOException $e) {
-    // mensagem amigável e a real para debug se necessário
     echo "Erro: " . $e->getMessage() . PHP_EOL;
 }
